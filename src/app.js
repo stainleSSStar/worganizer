@@ -11,7 +11,7 @@ const registerTicketRoutes = require('./routes/tickets');
 
 const PUBLIC_DIR = path.join(__dirname, '..', 'public');
 const PUBLIC_PAGES = new Set(['/login.html']);
-const ADMIN_PAGES = new Set(['/admin-users.html', '/admin-categories.html']);
+const ADMIN_PAGES = new Set(['/admin-users.html', '/admin-categories.html', '/admin-maintenance.html']);
 const BODY_METHODS = new Set(['POST', 'PATCH', 'PUT']);
 const MUTATING_METHODS = new Set(['POST', 'PATCH', 'PUT', 'DELETE']);
 

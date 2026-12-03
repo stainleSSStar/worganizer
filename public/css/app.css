@@ -1151,3 +1151,38 @@ dialog.dialog-wide { width: min(680px, 94vw); }
   .task-card { grid-template-columns: 1fr; gap: 6px; }
   .datetime-inputs { flex-wrap: wrap; }
 }
+
+/* ---------- konserwacja: podgląd masowego usuwania wydarzeń ---------- */
+
+.purge-preview {
+  display: grid;
+  gap: 6px;
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: color-mix(in srgb, var(--text) 3%, var(--card));
+}
+
+.purge-preview p { margin: 0; }
+
+.purge-preview.danger {
+  border-color: color-mix(in srgb, var(--danger) 40%, transparent);
+  background: color-mix(in srgb, var(--danger) 8%, var(--card));
+}
+
+.preset-row {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+
+.section-title {
+  margin: 0 0 12px;
+  font-size: 16px;
+  font-weight: 650;
+}
+
+/* dwa pola daty i przycisk mają zmieścić się w jednym rzędzie w wąskiej karcie */
+.inline-form.compact > label { flex: 1 1 140px; }

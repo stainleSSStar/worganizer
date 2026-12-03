@@ -7,6 +7,9 @@ data/
 *.db-wal
 *.db-shm
 
+# lokalna baza testowa do sprawdzania funkcji administratora
+data-test/
+
 # logi uruchomieniowe (mogą zawierać hasło pierwszego administratora)
 logs/
 *.log

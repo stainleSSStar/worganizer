@@ -140,7 +140,7 @@ function renderNav(user, ticketCount = 0) {
     `<a href="${href}" class="${here === href ? 'active' : ''}">${label}</a>`;
 
   const adminLinks = user.role === 'admin'
-    ? `${link('/admin-users.html', 'Użytkownicy')}${link('/admin-categories.html', 'Słowniki')}`
+    ? `${link('/admin-users.html', 'Użytkownicy')}${link('/admin-categories.html', 'Słowniki')}${link('/admin-maintenance.html', 'Konserwacja')}`
     : '';
   const badge = user.role === 'admin' && ticketCount > 0
     ? `<span class="nav-badge" title="Zgłoszenia do obsłużenia">${ticketCount}</span>`

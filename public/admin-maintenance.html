@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Konserwacja</title>
+  <link rel="icon" type="image/jpeg" href="/img/favicon.jpg?v=2">
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+  <header id="app-nav" class="app-nav"></header>
+  <main class="container">
+    <div class="page-head">
+      <h1 class="page-title">Konserwacja</h1>
+    </div>
+    <p class="page-sub" style="margin-bottom: 14px;">
+      Masowe usuwanie starych wydarzeń z bazy. Operacji nie da się cofnąć — przed usunięciem zawsze sprawdź zakres.
+    </p>
+
+    <section class="card card-pad narrow" style="margin-bottom: 16px;">
+      <h2 class="section-title">Wydarzenia sprzed wybranego dnia</h2>
+      <form id="purge-form" class="inline-form" novalidate>
+        <label>Usuń wydarzenia zakończone przed dniem
+          <input type="date" id="purge-date" name="before" required>
+        </label>
+        <button type="submit" class="btn" id="purge-preview-btn">Sprawdź zakres</button>
+      </form>
+      <div class="preset-row" id="purge-presets">
+        <button type="button" class="btn btn-sm btn-ghost" data-days="90">Zostaw 90 dni</button>
+        <button type="button" class="btn btn-sm btn-ghost" data-days="180">Zostaw 180 dni</button>
+        <button type="button" class="btn btn-sm btn-ghost" data-days="365">Zostaw rok</button>
+      </div>
+      <p class="field-hint" style="margin-top: 10px;">
+        Wydarzenia z wybranego dnia i późniejsze zostają w bazie.
+      </p>
+      <p class="form-error" id="purge-error" hidden style="margin-top: 10px;"></p>
+      <div class="purge-preview" id="purge-preview" hidden></div>
+      <div style="margin-top: 14px;">
+        <button type="button" class="btn btn-danger" id="purge-delete-btn" disabled>Usuń te wydarzenia</button>
+      </div>
+    </section>
+
+    <section class="card card-pad narrow">
+      <h2 class="section-title">Wydarzenia z zakresu dwóch dat</h2>
+      <form id="range-form" class="inline-form compact" novalidate>
+        <label>Od
+          <input type="date" id="range-from" name="from" required>
+        </label>
+        <label>Do
+          <input type="date" id="range-to" name="to" required>
+        </label>
+        <button type="submit" class="btn" id="range-preview-btn">Sprawdź zakres</button>
+      </form>
+      <p class="field-hint" style="margin-top: 10px;">
+        Usuwane są wydarzenia nachodzące na wybrany okres — także te, które zaczynają się wcześniej albo kończą później.
+      </p>
+      <p class="form-error" id="range-error" hidden style="margin-top: 10px;"></p>
+      <div class="purge-preview" id="range-preview" hidden></div>
+      <div style="margin-top: 14px;">
+        <button type="button" class="btn btn-danger" id="range-delete-btn" disabled>Usuń te wydarzenia</button>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="/js/admin-maintenance.js"></script>
+</body>
+</html>

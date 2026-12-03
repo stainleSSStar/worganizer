@@ -115,6 +115,59 @@ function replaceParticipants(eventId, participantIds) {
   for (const userId of participantIds) insert.run(eventId, userId);
 }
 
+function countEvents() {
+  return db.prepare('SELECT COUNT(*) AS n FROM events').get().n;
+}
+
+// Masowe sprzątanie: liczy wydarzenia, które zakończyły się przed początkiem podanego dnia.
+// Wydarzenia trwające w tym dniu albo kończące się później zostają w bazie.
+function purgeStats(before) {
+  const cutoff = `${before}T00:00`;
+  const row = db.prepare(`
+    SELECT COUNT(*) AS n, MIN(end_at) AS oldestEnd, MAX(end_at) AS newestEnd
+    FROM events
+    WHERE end_at < ?
+  `).get(cutoff);
+
+  const total = countEvents();
+  const count = Number(row.n) || 0;
+  return {
+    before,
+    cutoff,
+    count,
+    total,
+    remaining: total - count,
+    oldestEnd: row.oldestEnd || null,
+    newestEnd: row.newestEnd || null,
+  };
+}
+
+// Masowe sprzątanie z zakresu dat: liczy wydarzenia nachodzące na okres [od, do]
+// (tak samo, jak kalendarz pokazuje wydarzenia w wybranym miesiącu).
+function rangePurgeStats(from, to) {
+  const start = `${from}T00:00`;
+  const end = `${nextDay(to)}T00:00`;
+  const row = db.prepare(`
+    SELECT COUNT(*) AS n, MIN(start_at) AS oldestStart, MAX(end_at) AS newestEnd
+    FROM events
+    WHERE start_at < ? AND end_at > ?
+  `).get(end, start);
+
+  const total = countEvents();
+  const count = Number(row.n) || 0;
+  return {
+    from,
+    to,
+    start,
+    end,
+    count,
+    total,
+    remaining: total - count,
+    oldestStart: row.oldestStart || null,
+    newestEnd: row.newestEnd || null,
+  };
+}
+
 module.exports = function registerEventRoutes(router) {
   // wydarzenia nachodzące na podany zakres dat (od–do, włącznie)
   router.add('GET', '/api/events', ({ query, user }) => {
@@ -232,4 +285,57 @@ module.exports = function registerEventRoutes(router) {
     db.prepare('DELETE FROM events WHERE id = ?').run(id);
     return { ok: true, title: existing.title };
   }, { write: true });
+
+  // podgląd masowego sprzątania: ile wydarzeń zakończyło się przed wybranym dniem
+  router.add('GET', '/api/events/purge-preview', ({ query }) => {
+    return purgeStats(requireDate(query.get('before'), 'before'));
+  }, { admin: true });
+
+  // masowe usunięcie wydarzeń zakończonych przed wybranym dniem;
+  // powiązani uczestnicy znikają kaskadowo (ON DELETE CASCADE)
+  router.add('POST', '/api/events/purge', ({ body }) => {
+    const before = requireDate(body.before, 'before');
+    const cutoff = `${before}T00:00`;
+
+    let deletedEvents = 0;
+    db.exec('BEGIN');
+    try {
+      deletedEvents = Number(db.prepare('DELETE FROM events WHERE end_at < ?').run(cutoff).changes);
+      db.exec('COMMIT');
+    } catch (err) {
+      db.exec('ROLLBACK');
+      throw err;
+    }
+
+    return { ok: true, before, deletedEvents, remaining: countEvents() };
+  }, { admin: true });
+
+  // podgląd masowego usuwania z zakresu dat — wydarzenia nachodzące na okres [od, do]
+  router.add('GET', '/api/events/purge-range-preview', ({ query }) => {
+    const from = requireDate(query.get('from'), 'from');
+    const to = requireDate(query.get('to'), 'to');
+    if (to < from) throw new HttpError(400, 'Zakres dat jest nieprawidłowy');
+    return rangePurgeStats(from, to);
+  }, { admin: true });
+
+  // masowe usunięcie wydarzeń nachodzących na okres [od, do];
+  // powiązani uczestnicy znikają kaskadowo (ON DELETE CASCADE)
+  router.add('POST', '/api/events/purge-range', ({ body }) => {
+    const from = requireDate(body.from, 'from');
+    const to = requireDate(body.to, 'to');
+    if (to < from) throw new HttpError(400, 'Zakres dat jest nieprawidłowy');
+
+    let deletedEvents = 0;
+    db.exec('BEGIN');
+    try {
+      deletedEvents = Number(db.prepare('DELETE FROM events WHERE start_at < ? AND end_at > ?')
+        .run(`${nextDay(to)}T00:00`, `${from}T00:00`).changes);
+      db.exec('COMMIT');
+    } catch (err) {
+      db.exec('ROLLBACK');
+      throw err;
+    }
+
+    return { ok: true, from, to, deletedEvents, remaining: countEvents() };
+  }, { admin: true });
 };
