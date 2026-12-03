@@ -309,4 +309,6 @@ Katalog `data/` (baza) powstaje przy pierwszym uruchomieniu i **nie jest częśc
 
 ## Licencja
 
-W repozytorium nie ma pliku licencji — dopóki go nie dodasz, inni nie mają prawa korzystać z kodu, nawet jeśli repozytorium jest publiczne. Jeśli chcesz to zmienić, dodaj plik `LICENSE` (np. MIT) i wskaż go w tym miejscu.
+Projekt jest objęty licencją własną — plik [LICENSE](LICENSE).
+
+Prawo do użycia projektu mają tylko osoby z wyraźną zgodą dewelopera stainleSSStar.
