@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zgłoszenia — WOrganizer</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%234f46e5'/%3E%3Ctext x='16' y='22' font-family='sans-serif' font-size='18' font-weight='700' text-anchor='middle' fill='white'%3EW%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+  <header id="app-nav" class="app-nav"></header>
+  <main class="container">
+    <div class="page-head">
+      <h1 class="page-title">Zgłoszenia</h1>
+      <span class="spacer"></span>
+      <button type="button" class="btn btn-primary" id="new-ticket-btn">Nowe zgłoszenie</button>
+    </div>
+    <p class="page-sub" style="margin-bottom: 14px;">
+      Zgłoś problem albo prośbę do administratora. Status zgłoszenia i notatkę administratora zobaczysz na tej liście.
+    </p>
+    <div class="filters" id="ticket-filters" hidden>
+      <label class="inline-select">Widok
+        <select id="scope-select">
+          <option value="all">Wszystkie zgłoszenia</option>
+          <option value="mine">Moje zgłoszenia</option>
+        </select>
+      </label>
+      <label class="inline-select">Status
+        <select id="status-select"></select>
+      </label>
+    </div>
+    <div class="card">
+      <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Tytuł</th>
+            <th id="th-author" hidden>Zgłaszający</th>
+            <th>Status</th>
+            <th>Utworzono</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="tickets-tbody"></tbody>
+      </table>
+      </div>
+    </div>
+    <dialog id="ticket-dialog"></dialog>
+  </main>
+  <script type="module" src="/js/tickets.js"></script>
+</body>
+</html>

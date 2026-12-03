@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kalendarz — WOrganizer</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%234f46e5'/%3E%3Ctext x='16' y='22' font-family='sans-serif' font-size='18' font-weight='700' text-anchor='middle' fill='white'%3EW%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+  <header id="app-nav" class="app-nav"></header>
+  <main class="container">
+    <div class="page-head">
+      <button type="button" class="btn btn-icon" id="prev-month" aria-label="Poprzedni miesiąc">‹</button>
+      <button type="button" class="btn btn-icon" id="next-month" aria-label="Następny miesiąc">›</button>
+      <button type="button" class="btn" id="today-btn">Dzisiaj</button>
+      <h1 class="page-title" id="calendar-title">Kalendarz</h1>
+      <span class="spacer"></span>
+      <button type="button" class="btn btn-primary" id="new-event-btn" hidden>Nowe wydarzenie</button>
+    </div>
+    <div class="weekdays" id="weekdays"></div>
+    <div class="calendar" id="calendar-grid"></div>
+  </main>
+  <script type="module" src="/js/calendar.js"></script>
+</body>
+</html>

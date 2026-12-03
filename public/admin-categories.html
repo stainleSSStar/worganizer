@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Słowniki — WOrganizer</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%234f46e5'/%3E%3Ctext x='16' y='22' font-family='sans-serif' font-size='18' font-weight='700' text-anchor='middle' fill='white'%3EW%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+  <header id="app-nav" class="app-nav"></header>
+  <main class="container">
+    <div class="page-head">
+      <h1 class="page-title">Słowniki — kategorie wydarzeń</h1>
+    </div>
+    <p class="page-sub" style="margin-bottom: 14px;">
+      Kategoria nadaje wydarzeniu kolor na kalendarzu. Usunięcie kategorii nie kasuje wydarzeń — zostają bez kategorii.
+    </p>
+    <div class="card card-pad" style="margin-bottom: 16px;">
+      <form id="category-form" class="inline-form" novalidate>
+        <label>Nazwa kategorii *
+          <input name="name" maxlength="60" required autocomplete="off">
+        </label>
+        <label class="color-field">Kolor *
+          <input type="color" name="color" value="#4f46e5">
+        </label>
+        <button type="submit" class="btn btn-primary">Dodaj kategorię</button>
+      </form>
+      <div class="swatch-picker" id="swatch-picker"></div>
+      <p class="form-error" id="category-error" hidden style="margin-top: 10px;"></p>
+    </div>
+    <div class="card">
+      <table>
+        <thead>
+          <tr>
+            <th>Kategoria</th>
+            <th>Wydarzeń</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="categories-tbody"></tbody>
+      </table>
+    </div>
+  </main>
+  <script type="module" src="/js/admin-categories.js"></script>
+</body>
+</html>

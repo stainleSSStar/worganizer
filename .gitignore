@@ -1,0 +1,19 @@
+# zależności (projekt ich nie używa, ale na wypadek przyszłych zmian)
+node_modules/
+
+# baza danych z danymi użytkowników i hashami haseł — nigdy nie trafia do repozytorium
+data/
+*.db
+*.db-wal
+*.db-shm
+
+# logi uruchomieniowe (mogą zawierać hasło pierwszego administratora)
+logs/
+*.log
+
+# pliki lokalne i systemowe
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db

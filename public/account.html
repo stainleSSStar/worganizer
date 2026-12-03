@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Konto — WOrganizer</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%234f46e5'/%3E%3Ctext x='16' y='22' font-family='sans-serif' font-size='18' font-weight='700' text-anchor='middle' fill='white'%3EW%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+  <header id="app-nav" class="app-nav"></header>
+  <main class="container">
+    <div class="page-head">
+      <h1 class="page-title">Moje konto</h1>
+    </div>
+    <div class="card card-pad narrow stack">
+      <dl class="kv">
+        <dt>Login</dt><dd id="acc-login"></dd>
+        <dt>Nazwa</dt><dd id="acc-name"></dd>
+        <dt>Rola</dt><dd id="acc-role"></dd>
+      </dl>
+      <h2 style="margin: 6px 0 0; font-size: 16px;">Zmiana hasła</h2>
+      <form id="password-form" class="stack" novalidate>
+        <label>Aktualne hasło *
+          <input type="password" name="currentPassword" required autocomplete="current-password">
+        </label>
+        <label>Nowe hasło *
+          <input type="password" name="newPassword" required minlength="8" autocomplete="new-password">
+        </label>
+        <p class="field-hint">Minimum 8 znaków.</p>
+        <label>Powtórz nowe hasło *
+          <input type="password" name="confirmPassword" required minlength="8" autocomplete="new-password">
+        </label>
+        <p class="form-error" id="password-error" hidden></p>
+        <div><button type="submit" class="btn btn-primary">Zmień hasło</button></div>
+      </form>
+    </div>
+  </main>
+  <script type="module" src="/js/account.js"></script>
+</body>
+</html>

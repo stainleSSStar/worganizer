@@ -1,0 +1,14 @@
+{
+  "name": "worganizer",
+  "version": "0.1.0",
+  "private": true,
+  "description": "WOrganizer — prototyp aplikacji webowej z kalendarzem, użytkownikami i rolami",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "reset-password": "node scripts/reset-password.js"
+  },
+  "engines": {
+    "node": ">=22.13"
+  }
+}

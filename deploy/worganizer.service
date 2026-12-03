@@ -1,0 +1,38 @@
+; Przykładowa usługa systemd dla WOrganizera.
+; Instalacja:
+;   sudo cp deploy/worganizer.service /etc/systemd/system/worganizer.service
+;   sudo systemctl daemon-reload
+;   sudo systemctl enable --now worganizer
+;
+; Ścieżkę do node sprawdzisz poleceniem: which node
+
+[Unit]
+Description=WOrganizer — kalendarz zespołu
+After=network.target
+
+[Service]
+Type=simple
+User=worganizer
+Group=worganizer
+WorkingDirectory=/opt/worganizer
+
+; Zmienne środowiskowe (PORT, HOST, WO_ADMIN_LOGIN itd.) z pliku /etc/worganizer.env
+EnvironmentFile=/etc/worganizer.env
+
+ExecStart=/usr/bin/node /opt/worganizer/server.js
+
+Restart=always
+RestartSec=3
+
+# Ograniczenia: proces widzi tylko swój katalog danych, nie ma dostępu do reszty systemu
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/opt/worganizer/data
+
+# Nowe pliki (baza, dziennik WAL) tylko dla właściciela — baza zawiera hashe haseł
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target
