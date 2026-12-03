@@ -307,6 +307,30 @@ Katalog `data/` (baza) powstaje przy pierwszym uruchomieniu i **nie jest częśc
 
 ---
 
+## Baza testowa (gałąź `test-data`)
+
+Ta gałąź zawiera gotowy plik bazy `test-data/worganizer.db` z danymi do sprawdzania funkcji:
+
+- **716 wydarzeń** od 2025-10-29 do 2027-01-17, 5 kategorii, 4 konta i 857 powiązań uczestników,
+- konto administratora `admin` z hasłem `test1234` — konta `anna`, `piotr` i `gosia` mają to samo hasło,
+- trzy wydarzenia z tytułem „Granica: …" pokazują zachowanie masowego usuwania na granicy dat.
+
+Uruchomienie na tej bazie:
+
+```bash
+WO_DB_PATH=./test-data/worganizer.db node server.js
+```
+
+Odtworzenie danych od zera:
+
+```bash
+WO_DB_PATH=./test-data/worganizer.db node scripts/seed-test-data.js
+```
+
+W gałęzi `main` żadna baza nie trafia do repozytorium — tam powstaje pusta przy pierwszym uruchomieniu.
+
+---
+
 ## Licencja
 
 Projekt jest objęty licencją własną — plik [LICENSE](LICENSE).

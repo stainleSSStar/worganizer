@@ -20,3 +20,7 @@ logs/
 !.env.example
 .DS_Store
 Thumbs.db
+
+# gałąź test-data: gotowa baza testowa jest wersjonowana (w main jej nie ma)
+!test-data/
+!test-data/worganizer.db
