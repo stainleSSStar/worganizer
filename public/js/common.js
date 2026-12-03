@@ -149,7 +149,7 @@ function renderNav(user, ticketCount = 0) {
 
   nav.innerHTML = `
     <div class="nav-inner">
-      <a class="brand" href="/">W<span>Organizer</span></a>
+      <a class="brand" href="/" aria-label="Strona główna"><img class="nav-logo" src="/img/logo-w.png" alt="W"></a>
       <nav class="nav-links">
         ${link('/index.html', 'Kalendarz')}
         ${link('/my-events.html', 'Moje zadania')}

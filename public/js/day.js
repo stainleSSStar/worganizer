@@ -24,10 +24,54 @@ if (user) {
   let date = isValidISODate(requested) ? requested : today;
   let eventsById = new Map();
   let firstRender = true;
+  let scrollOnLoad = false;
 
   labelsEl.innerHTML = Array.from({ length: 24 }, (_, hour) =>
     `<div class="day-label">${pad2(hour)}:00</div>`).join('');
   if (user.role !== 'readonly') newEventBtn.hidden = false;
+
+  // kreska aktualnej godziny: linia w siatce dnia + etykieta z godziną w kolumnie godzin
+  const nowLineEl = document.createElement('div');
+  nowLineEl.className = 'now-line';
+  nowLineEl.hidden = true;
+  const nowLabelEl = document.createElement('div');
+  nowLabelEl.className = 'now-label';
+  nowLabelEl.hidden = true;
+  labelsEl.appendChild(nowLabelEl);
+  const hourLabelEls = Array.from(labelsEl.querySelectorAll('.day-label'));
+
+  function updateNowLine() {
+    const now = new Date();
+    const visible = toISODate(now) === date;
+    nowLineEl.hidden = !visible;
+    nowLabelEl.hidden = !visible;
+
+    const top = (now.getHours() * 60 + now.getMinutes()) * PX_PER_MIN;
+    // pigułka zakrywa etykietę godziny, na którą akurat nachodzi
+    hourLabelEls.forEach((el, hour) => {
+      const labelTop = hour * HOUR_PX;
+      el.classList.toggle('now-covered', visible && top > labelTop - 6 && top < labelTop + 18);
+    });
+    if (!visible) return;
+
+    const text = `${pad2(now.getHours())}:${pad2(now.getMinutes())}`;
+    nowLineEl.style.top = `${top}px`;
+    nowLabelEl.style.top = `${top}px`;
+    nowLabelEl.textContent = text;
+  }
+
+  // przewinięcie do aktualnej godziny (z zapasem półtorej godziny nad kreską)
+  function nowScrollTop() {
+    const now = new Date();
+    return Math.max(0, (now.getHours() * 60 + now.getMinutes()) * PX_PER_MIN - HOUR_PX * 1.5);
+  }
+
+  // przewinięcie do najwcześniejszego wydarzenia, najwyżej do godz. 8:00
+  function eventsScrollTop(items) {
+    const earliest = items.length ? Math.min(...items.map((item) => item.startMin)) : 8 * 60;
+    const hour = Math.max(0, Math.min(Math.floor(earliest / 60) - 1, 8));
+    return hour * HOUR_PX;
+  }
 
   // minuty od początku wyświetlanego dnia, z ucięciem do granic dnia
   function toMinutes(isoDateTime, dayStart, dayEnd) {
@@ -121,15 +165,16 @@ if (user) {
     titleEl.textContent = formatDateLong(date);
     countEl.textContent = `Wydarzeń: ${events.length}`;
     gridEl.innerHTML = items.map(blockHtml).join('');
+    gridEl.appendChild(nowLineEl);
+    updateNowLine();
     window.history.replaceState(null, '', `/day.html?date=${date}`);
 
-    if (firstRender) {
+    if (firstRender || scrollOnLoad) {
       firstRender = false;
-      const earliest = items.length
-        ? Math.min(...items.map((item) => item.startMin))
-        : 8 * 60;
-      const hour = Math.max(0, Math.min(Math.floor(earliest / 60) - 1, 8));
-      scrollEl.scrollTop = hour * HOUR_PX;
+      scrollOnLoad = false;
+      scrollEl.scrollTop = date === toISODate(new Date())
+        ? nowScrollTop()
+        : eventsScrollTop(items);
     }
   }
 
@@ -148,7 +193,16 @@ if (user) {
 
   document.getElementById('prev-day').addEventListener('click', () => setDate(addDays(date, -1)));
   document.getElementById('next-day').addEventListener('click', () => setDate(addDays(date, 1)));
-  document.getElementById('today-btn').addEventListener('click', () => setDate(today));
+  document.getElementById('today-btn').addEventListener('click', () => {
+    scrollOnLoad = true;
+    setDate(toISODate(new Date()));
+  });
+
+  // kreska jedzie w dół razem z zegarem; po powrocie do karty odświeżamy od razu
+  setInterval(updateNowLine, 30000);
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) updateNowLine();
+  });
 
   newEventBtn.addEventListener('click', () => {
     openEventForm({

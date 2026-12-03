@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Logowanie — WOrganizer</title>
+  <title>Logowanie</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%234f46e5'/%3E%3Ctext x='16' y='22' font-family='sans-serif' font-size='18' font-weight='700' text-anchor='middle' fill='white'%3EW%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="/css/app.css">
 </head>
 <body class="login">
   <main class="login-card">
-    <h1 class="brand">W<span>Organizer</span></h1>
+    <img class="login-logo" src="/img/logo-w.png" alt="W" width="322" height="322">
     <p class="login-sub">Zaloguj się, aby zobaczyć kalendarz</p>
     <form id="login-form">
       <label>Login
@@ -22,6 +22,10 @@
       <p class="form-error" id="login-error" hidden></p>
     </form>
   </main>
+  <footer class="login-footer">
+    <p><span class="footer-name">WOrganizer</span> realizacja Rafał '<span class="footer-nick">bystander</span>' Paczocha</p>
+    <p>W razie problemów skontaktuj się z swoim lokalnym administratorem.</p>
+  </footer>
   <script type="module" src="/js/login.js"></script>
 </body>
 </html>

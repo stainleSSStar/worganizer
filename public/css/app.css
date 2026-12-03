@@ -7,6 +7,10 @@
   --accent: #4f46e5;
   --accent-soft: #eef0ff;
   --danger: #dc2626;
+  --now: #dc2626;
+  --now-text: #ffffff;
+  --footer-name: #2563eb;
+  --footer-nick: #9333ea;
   --success: #15803d;
   --shadow: 0 1px 2px rgba(16, 24, 40, 0.06), 0 8px 24px rgba(16, 24, 40, 0.06);
   --radius: 12px;
@@ -30,6 +34,10 @@
     --accent: #8b92ff;
     --accent-soft: #1f2342;
     --danger: #f87171;
+    --now: #f87171;
+    --now-text: #1b1f2a;
+    --footer-name: #60a5fa;
+    --footer-nick: #c084fc;
     --success: #4ade80;
     --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.35);
     --st-open: #38bdf8;
@@ -76,14 +84,21 @@ a { color: var(--accent); }
 }
 
 .brand {
-  font-size: 19px;
-  font-weight: 750;
-  letter-spacing: -0.01em;
-  color: var(--text);
+  display: block;
   text-decoration: none;
 }
 
-.brand span { color: var(--accent); }
+/* logo w pasku nawigacji: plik ma wokół litery duży pusty margines (litera to ~46,5% szerokości
+   i ~33,6% wysokości), więc ujemne marginesy ściągają go do rozmiaru samej litery */
+.nav-logo {
+  width: 89px;
+  height: auto;
+  margin: -30px -24px;
+  display: block;
+  filter:
+    drop-shadow(0 0 2px rgba(240, 40, 200, 0.8))
+    drop-shadow(0 0 7px rgba(240, 40, 200, 0.45));
+}
 
 .nav-links {
   display: flex;
@@ -483,7 +498,7 @@ input[type="color"] {
   grid-template-columns: 64px minmax(520px, 1fr);
 }
 
-.day-labels { border-right: 1px solid var(--border); }
+.day-labels { border-right: 1px solid var(--border); position: relative; }
 
 .day-label {
   height: var(--hour-height);
@@ -560,6 +575,50 @@ input[type="color"] {
   opacity: 0.9;
 }
 .event-block.compact .ev-hide-compact { display: none; }
+
+/* ---------- kreska aktualnej godziny ---------- */
+
+.now-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  margin-top: -1px;
+  background: var(--now);
+  pointer-events: none;
+  z-index: 5;
+}
+
+.now-line::before {
+  content: '';
+  position: absolute;
+  left: -5px;
+  top: -4px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--now);
+}
+
+.now-label {
+  position: absolute;
+  right: 6px;
+  transform: translateY(-50%);
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--now);
+  color: var(--now-text);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 16px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* etykieta godziny, pod którą leży pigułka aktualnego czasu, nie może przez nią prześwitywać */
+.day-label.now-covered { visibility: hidden; }
 
 /* ---------- okna (dialog) ---------- */
 
@@ -663,7 +722,8 @@ body.login {
   display: grid;
   place-items: center;
   min-height: 100vh;
-  padding: 20px;
+  /* zapas na dwuwierszową stopkę, także gdy drugi wiersz zawinie się na wąskim ekranie */
+  padding: 20px 20px 96px;
 }
 
 .login-card {
@@ -677,16 +737,52 @@ body.login {
   gap: 16px;
 }
 
-.login-card .brand { font-size: 26px; text-align: center; }
+.login-logo {
+  justify-self: center;
+  /* plik ma wokół litery duży pusty margines (litera to ~46,5% szerokości i ~33,6% wysokości),
+     więc ujemne marginesy ściągają go tak, żeby w karcie została sama litera */
+  width: 322px;
+  height: auto;
+  margin: -107px -86px;
+  display: block;
+  /* wycięcie tła usunęło poświatę z pliku — odtwarzamy ją tutaj, dopasowaną do kształtu litery */
+  filter:
+    drop-shadow(0 0 3px rgba(240, 40, 200, 0.85))
+    drop-shadow(0 0 12px rgba(240, 40, 200, 0.55))
+    drop-shadow(0 0 26px rgba(240, 40, 200, 0.3));
+}
 
 .login-sub {
-  margin: -8px 0 0;
+  margin: 4px 0 0;
   text-align: center;
   color: var(--muted);
   font-size: 14px;
 }
 
 .login-card form { display: grid; gap: 12px; }
+
+.login-footer {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 12px 20px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 700;
+  font-style: italic;
+  color: var(--muted);
+  background: var(--bg);
+  border-top: 1px solid var(--border);
+}
+
+.login-footer p { margin: 0; }
+
+.login-footer p + p { margin-top: 2px; }
+
+.login-footer .footer-name { color: var(--footer-name); }
+
+.login-footer .footer-nick { color: var(--footer-nick); }
 
 /* ---------- powiadomienia ---------- */
 
